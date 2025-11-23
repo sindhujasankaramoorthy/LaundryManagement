@@ -169,7 +169,6 @@
             <p>Starting from ₹299 per item</p>
             <p>Bulk discounts available for 5+ items</p>
          </div>
-         <div class="price-display" id="priceDisplay">Estimated Cost: ₹299</div>
          <form id="bookingForm">
             <label for="name">Full Name:</label>
             <input type="text" id="name" placeholder="Enter your name" required>
@@ -317,6 +316,14 @@
              console.error(err);
            }
          });
+
+  const dateInput = document.getElementById('date');
+
+  // Set minimum selectable date to today
+  const today = new Date().toISOString().split('T')[0];
+  dateInput.setAttribute('min', today);
+
+
       </script>
    </body>
 </html>

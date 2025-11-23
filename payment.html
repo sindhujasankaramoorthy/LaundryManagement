@@ -4,191 +4,238 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Loomiere | Payment</title>
+
   <style>
     /* ---------- GENERAL STYLES ---------- */
     * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
     }
 
     body {
-      font-family: 'Poppins', sans-serif;
-      background: radial-gradient(circle at top left, #c9f1f3, #e9f9f9, #ffffff);
-      color: #333;
-      text-align: center;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      overflow-x: hidden;
-      padding: 40px 10px;
+        font-family: 'Poppins', sans-serif;
+        background: radial-gradient(circle at top left, #c9f1f3, #e9f9f9, #ffffff);
+        color: #333;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        padding: 40px 10px;
     }
 
     h2 {
-      color: #007c89;
-      font-size: 36px;
-      font-weight: 600;
-      letter-spacing: 0.5px;
-      margin-bottom: 10px;
-      text-shadow: 0 2px 6px rgba(0, 124, 137, 0.2);
+        color: #007c89;
+        font-size: 36px;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        margin-bottom: 10px;
+        text-align: center;
+        text-shadow: 0 2px 6px rgba(0, 124, 137, 0.2);
     }
 
     p.subtitle {
-      color: #555;
-      font-size: 16px;
-      margin-bottom: 40px;
+        color: #555;
+        font-size: 16px;
+        margin-bottom: 40px;
+        text-align: center;
     }
 
+    /* ---------- PAYMENT BOX ---------- */
     #paymentBox {
-      background: rgba(255, 255, 255, 0.85);
-      backdrop-filter: blur(20px);
-      padding: 50px 40px;
-      border-radius: 25px;
-      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
-      width: 95%;
-      max-width: 550px;
-      transition: transform 0.4s ease, box-shadow 0.4s ease;
-      animation: fadeInZoom 0.8s ease-in-out;
-    }
-
-    #paymentBox:hover {
-      transform: scale(1.02);
-      box-shadow: 0 15px 45px rgba(0, 0, 0, 0.18);
+        background: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(20px);
+        padding: 50px 40px;
+        border-radius: 25px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+        width: 100%;
+        max-width: 500px;
+        text-align: center;
+        animation: fadeInZoom 0.8s ease-in-out;
     }
 
     #paymentBox h3 {
-      color: #007c89;
-      font-weight: 600;
-      font-size: 24px;
-      margin-bottom: 20px;
+        color: #007c89;
+        font-weight: 600;
+        font-size: 24px;
+        margin-bottom: 25px;
     }
 
     .amount-display {
-      font-size: 32px;
-      font-weight: 700;
-      color: #007c89;
-      margin: 20px 0;
+        font-size: 32px;
+        font-weight: 700;
+        color: #007c89;
+        margin: 20px 0;
     }
 
+    /* ---------- SERVICE INFO ---------- */
     .service-info {
-      background: #f0f9fa;
-      padding: 15px;
-      border-radius: 12px;
-      margin: 20px 0;
-      text-align: left;
+        background: #f0f9fa;
+        padding: 15px;
+        border-radius: 12px;
+        margin: 20px 0;
+        text-align: left;
     }
 
     .service-info p {
-      margin: 8px 0;
-      color: #555;
-      font-size: 15px;
+        margin: 8px 0;
+        color: #555;
+        font-size: 15px;
     }
 
+    /* ---------- BUTTON STYLES ---------- */
     button {
-      margin-top: 30px;
-      background: linear-gradient(90deg, #007c89, #00b3c0);
-      color: white;
-      border: none;
-      border-radius: 35px;
-      padding: 16px 45px;
-      font-size: 18px;
-      font-weight: 500;
-      cursor: pointer;
-      box-shadow: 0 4px 15px rgba(0, 124, 137, 0.3);
-      transition: all 0.3s ease;
-      width: 100%;
-      max-width: 400px;
+        margin-top: 30px;
+        background: linear-gradient(90deg, #007c89, #00b3c0);
+        color: white;
+        border: none;
+        border-radius: 35px;
+        padding: 16px 45px;
+        font-size: 18px;
+        font-weight: 500;
+        cursor: pointer;
+        box-shadow: 0 4px 15px rgba(0, 124, 137, 0.3);
+        transition: all 0.3s ease;
+        width: 100%;
+        max-width: 400px;
     }
 
     button:hover:not(:disabled) {
-      background: linear-gradient(90deg, #00666e, #00a1ad);
-      transform: translateY(-3px);
-      box-shadow: 0 6px 20px rgba(0, 124, 137, 0.4);
+        background: linear-gradient(90deg, #00666e, #00a1ad);
+        transform: translateY(-3px);
+        box-shadow: 0 6px 20px rgba(0, 124, 137, 0.4);
     }
 
     button:disabled {
-      opacity: 0.6;
-      cursor: not-allowed;
+        opacity: 0.6;
+        cursor: not-allowed;
     }
 
+    /* ---------- COD BUTTON ---------- */
+    #codBtn {
+        background: linear-gradient(90deg, #28a745, #42c95e);
+        margin-top: 15px;
+    }
+
+    #codBtn:hover {
+        background: linear-gradient(90deg, #1f8c3b, #36b352);
+    }
+
+    /* ---------- LOADING ---------- */
     .loading {
-      display: none;
-      margin-top: 20px;
-      color: #007c89;
-      font-size: 14px;
+        display: none;
+        margin-top: 20px;
+        color: #007c89;
+        font-size: 14px;
     }
 
     .loading.show {
-      display: block;
+        display: block;
     }
 
+    /* ---------- INVOICE ---------- */
     .invoice {
-      display: none;
-      margin-top: 50px;
-      background: rgba(255, 255, 255, 0.85);
-      backdrop-filter: blur(10px);
-      padding: 30px;
-      border-radius: 18px;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.12);
-      max-width: 550px;
-      width: 95%;
-      margin-left: auto;
-      margin-right: auto;
-      animation: popUp 0.6s ease-out;
+        display: none;
+        margin-top: 50px;
+        background: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(10px);
+        padding: 30px;
+        border-radius: 18px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+        max-width: 550px;
+        width: 95%;
+        margin-left: auto;
+        margin-right: auto;
+        text-align: center;
+        animation: popUp 0.6s ease-out;
     }
 
     .invoice h3 {
-      color: #27ae60;
-      font-size: 24px;
-      margin-bottom: 10px;
+        color: #27ae60;
+        font-size: 24px;
+        margin-bottom: 10px;
     }
 
+    /* ---------- ERROR MESSAGE ---------- */
     .error-message {
-      display: none;
-      background: #fee;
-      color: #c33;
-      padding: 15px;
-      border-radius: 10px;
-      margin: 20px 0;
-      border: 1px solid #fcc;
+        display: none;
+        background: #fee;
+        color: #c33;
+        padding: 15px;
+        border-radius: 10px;
+        margin: 20px 0;
+        border: 1px solid #fcc;
     }
 
     .error-message.show {
-      display: block;
-    }
-     
-    /* COD BUTTON */
-    #codBtn {
-      background: linear-gradient(90deg, #28a745, #42c95e);
-      margin-top: 15px;
-    }
-    #codBtn:hover {
-      background: linear-gradient(90deg, #1f8c3b, #36b352);
+        display: block;
     }
 
+    /* ---------- MODAL POPUP ---------- */
+    .modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0,0,0,0.6);
+        justify-content: center;
+        align-items: center;
+        z-index: 9999;
+    }
+
+    .modal-content {
+        background: #fff;
+        padding: 30px 20px;
+        border-radius: 20px;
+        text-align: center;
+        max-width: 400px;
+        width: 90%;
+        box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+        animation: popUp 0.4s ease-out;
+    }
+
+    .modal-content h3 {
+        color: #27ae60;
+        margin-bottom: 15px;
+    }
+
+    .modal-content button {
+        margin-top: 20px;
+        background: #007c89;
+        width: 100%;
+        max-width: 250px;
+        border-radius: 30px;
+        padding: 12px 0;
+        font-size: 16px;
+    }
+
+    /* ---------- FOOTER ---------- */
     footer {
-      margin-top: 80px;
-      color: #777;
-      font-size: 13px;
-      text-align: center;
+        margin-top: 80px;
+        color: #777;
+        font-size: 13px;
+        text-align: center;
     }
 
+    /* ---------- ANIMATIONS ---------- */
     @keyframes fadeInZoom {
-      0% { opacity: 0; transform: scale(0.9); }
-      100% { opacity: 1; transform: scale(1); }
+        0% { opacity: 0; transform: scale(0.9); }
+        100% { opacity: 1; transform: scale(1); }
     }
 
     @keyframes popUp {
-      0% { opacity: 0; transform: scale(0.9); }
-      100% { opacity: 1; transform: scale(1); }
+        0% { opacity: 0; transform: scale(0.9); }
+        100% { opacity: 1; transform: scale(1); }
     }
 
+    /* ---------- RESPONSIVE ---------- */
     @media (max-width: 600px) {
-      h2 { font-size: 28px; }
-      #paymentBox { padding: 40px 20px; }
-      .amount-display { font-size: 28px; }
+        h2 { font-size: 28px; }
+        #paymentBox { padding: 40px 20px; }
+        .amount-display { font-size: 28px; }
     }
   </style>
 </head>
@@ -200,20 +247,27 @@
   <div id="paymentBox">
     <h3>💳 Payment Details</h3>
     <div class="amount-display">₹<span id="amount">--</span></div>
-    
+
     <div class="service-info">
       <p><strong>Service:</strong> <span id="serviceName">Laundry Service</span></p>
       <p><strong>Payment Method:</strong> Razorpay</p>
     </div>
 
     <div class="error-message" id="errorMessage"></div>
-    
-    <button id="payButton" onclick="initiatePayment()">
-      Pay Now
-    </button>
-     <button id="codBtn">Cash On Delivery (COD)</button>
-    
+
+    <button id="payButton" onclick="initiatePayment()">Pay Now</button>
+    <button id="codBtn">Cash On Delivery (COD)</button>
+
     <div class="loading" id="loading">Processing...</div>
+  </div>
+
+  <!-- COD Modal -->
+  <div class="modal" id="codModal">
+    <div class="modal-content">
+      <h3>✅ Your order is placed!</h3>
+      <p>Order details will be sent to your mobile number shortly.</p>
+      <button id="codOkBtn">OK</button>
+    </div>
   </div>
 
   <div class="invoice" id="invoiceBox">
@@ -230,24 +284,19 @@
   </footer>
 
   <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
-
   <script>
     const API_BASE_URL = 'http://localhost:5000/api';
 
-    // -------------------------------
-    // GENERATE RANDOM AMOUNT (600–2000)
-    // -------------------------------
+    // Random amount
     const amount = Math.floor(Math.random() * (2000 - 600 + 1)) + 600;
-    
     document.getElementById('amount').textContent = amount;
     document.getElementById('invoiceAmount').textContent = amount;
 
-    // Other details
+    // Get service info from URL
     const urlParams = new URLSearchParams(window.location.search);
     const serviceName = decodeURIComponent(urlParams.get('service') || 'Laundry Service');
     const customerName = decodeURIComponent(urlParams.get('name') || '');
     const phone = decodeURIComponent(urlParams.get('phone') || '');
-
     document.getElementById('serviceName').textContent = serviceName;
     document.getElementById('invoiceService').textContent = serviceName;
 
@@ -340,6 +389,18 @@
       }
     }
 
+    // ---------- COD BUTTON ---------- //
+    const codBtn = document.getElementById('codBtn');
+    const codModal = document.getElementById('codModal');
+    const codOkBtn = document.getElementById('codOkBtn');
+
+    codBtn.addEventListener('click', () => {
+      codModal.style.display = 'flex';
+    });
+
+    codOkBtn.addEventListener('click', () => {
+      window.location.href = "lau.html";
+    });
   </script>
 
 </body>

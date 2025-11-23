@@ -167,30 +167,41 @@
       });
     });
 
-    // Form submission
-    form.addEventListener("submit", async (e) => {
-      e.preventDefault();
+// Form submission
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
 
-      const data = {
-        name: form.name.value,
-        email: form.email.value,
-        phone: form.phone.value,
-        subject: form.subject.value,
-        rating: form.rating.value,
-        message: form.message.value
-      };
+  const data = {
+    name: form.name.value,
+    email: form.email.value,
+    phone: form.phone.value,
+    subject: form.subject.value,
+    rating: form.rating.value,
+    message: form.message.value
+  };
 
-      const res = await fetch("http://localhost:5000/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data)
-      });
-
-      const result = await res.json();
-      alert(result.message);
-      form.reset();
-      stars.forEach(s => s.classList.remove("active"));
+  try {
+    const res = await fetch("http://localhost:5000/api/contact", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data)
     });
+
+    const result = await res.json();
+    alert(result.message);
+    
+    form.reset();
+    stars.forEach(s => s.classList.remove("active"));
+
+    // ✅ Redirect to lau.html after submission
+    window.location.href = "lau.html";
+
+  } catch (error) {
+    alert("There was an error submitting your review.");
+    console.error(error);
+  }
+});
+
   </script>
 </body>
 </html>
