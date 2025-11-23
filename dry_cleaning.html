@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+   <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>Dry Cleaning Slot Booking - Loomiere</title>
+      <style>
+         body {
+         margin: 0;
+         font-family: 'Arial', sans-serif;
+         background: #e0f2f1;
+         color: #333;
+         }
+         .navbar {
+         display: flex;
+         justify-content: space-between;
+         align-items: center;
+         padding: 15px 50px;
+         background: white;
+         }
+         .logo {
+         font-weight: bold;
+         font-size: 20px;
+         color: #007c89;
+         }
+         .nav-links {
+         display: flex;
+         gap: 25px;
+         list-style: none;
+         }
+         .nav-links li a {
+         text-decoration: none;
+         color: inherit;
+         font-weight: 500;
+         }
+         .phone-btn {
+         background: #607d8b;
+         color: white;
+         padding: 8px 15px;
+         border-radius: 6px;
+         text-decoration: none;
+         }
+         .booking-container {
+         max-width: 750px;
+         background: white;
+         margin: 60px auto;
+         padding: 40px;
+         border-radius: 15px;
+         box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+         }
+         .booking-container h1 {
+         color: #007c89;
+         text-align: center;
+         margin-bottom: 20px;
+         }
+         label {
+         display: block;
+         margin: 15px 0 5px;
+         font-weight: bold;
+         }
+         input, select {
+         width: 100%;
+         padding: 10px;
+         border-radius: 8px;
+         border: 1px solid #ccc;
+         margin-bottom: 20px;
+         font-size: 15px;
+         }
+         .checkbox-group {
+         display: grid;
+         grid-template-columns: repeat(2, 1fr);
+         gap: 8px 20px;
+         margin-bottom: 25px;
+         }
+         .checkbox-group label {
+         font-weight: normal;
+         }
+         button {
+         display: block;
+         width: 100%;
+         background: #2e97a7;
+         color: white;
+         padding: 12px;
+         border: none;
+         border-radius: 8px;
+         font-size: 16px;
+         cursor: pointer;
+         }
+         button:hover {
+         background: #007c89;
+         }
+         .confirmation {
+         display: none;
+         margin-top: 20px;
+         color: #007c89;
+         font-weight: bold;
+         text-align: center;
+         }
+         .image-preview {
+         display: flex;
+         flex-wrap: wrap;
+         gap: 10px;
+         margin-bottom: 20px;
+         }
+         .image-preview img {
+         width: 100px;
+         height: 100px;
+         object-fit: cover;
+         border-radius: 8px;
+         border: 1px solid #ccc;
+         }
+
+         .caution-box {
+   background: #fff4e5;
+   border-left: 5px solid #ff9800;
+   padding: 15px;
+   border-radius: 8px;
+   margin-bottom: 20px;
+   font-size: 14px;
+   color: #444;
+}
+
+         .caution-box h3 {
+   margin-top: 0;
+   font-size: 16px;
+   color: #d35400;
+}
+
+         .pricing-info {
+         background: #e8f5e9;
+         border-left: 5px solid #4caf50;
+         padding: 15px;
+         border-radius: 8px;
+         margin-bottom: 20px;
+         font-size: 14px;
+         color: #2e7d32;
+         }
+         .pricing-info h3 {
+         margin-top: 0;
+         font-size: 16px;
+         color: #1b5e20;
+         }
+         .price-display {
+         font-size: 24px;
+         font-weight: bold;
+         color: #007c89;
+         text-align: center;
+         margin: 15px 0;
+         }
+
+      </style>
+   </head>
+   <body>
+      <div class="navbar">
+         <div class="logo">Loomiere</div>
+         <ul class="nav-links">
+            <li><a href="lau.html">Home</a></li>
+            <li><a href="service.html">Service</a></li>
+            <li><a href="career.html">Career</a></li>
+            <li><a href="https://maps.app.goo.gl/ZdpLF5Y7UoDjq53m9" target="_blank">Find Location</a></li>
+            <li><a href="profile.html">My Account</a></li>
+         </ul>
+         <a href="rev.html" class="phone-btn">Review Us</a>
+      </div>
+      <div class="booking-container">
+         <h1>Dry Cleaning Slot Booking</h1>
+         <div class="pricing-info">
+            <h3>💰 Pricing Information</h3>
+            <p>Starting from ₹299 per item</p>
+            <p>Bulk discounts available for 5+ items</p>
+         </div>
+         <div class="price-display" id="priceDisplay">Estimated Cost: ₹299</div>
+         <form id="bookingForm">
+            <label for="name">Full Name:</label>
+            <input type="text" id="name" placeholder="Enter your name" required>
+            <label for="phone">Phone Number:</label>
+            <input type="tel" id="phone" placeholder="Enter your phone number" required>
+            <label>Choose Clothing Type:</label>
+            <div class="checkbox-group">
+               <label><input type="checkbox" value="Casual Wear"> Casual Wear</label>
+               <label><input type="checkbox" value="Formals"> Formals</label>
+               <label><input type="checkbox" value="Bedsheets"> Bedsheets</label>
+               <label><input type="checkbox" value="Towels"> Towels</label>
+               <label><input type="checkbox" value="Curtains"> Curtains</label>
+               <label><input type="checkbox" value="Others"> Others</label>
+            </div>
+            <div class="caution-box">
+   <h3>Important Fabric Care Guidelines:</h3>
+   <ul>
+      <li>Delicate fabrics like silk, chiffon, wool, and hand-embroidered items are recommended for **dry cleaning only**.</li>
+      <li>Heavily embellished garments may require **special care** and may not be machine-washable.</li>
+      <li>Please ensure to **separate white and colored clothes** to avoid color transfer.</li>
+      <li>We do **not take responsibility for pre-existing damage**, discoloration, or loose embroidery.</li>
+      <li>If unsure about a fabric type, upload a clear image or mention in notes.</li>
+   </ul>
+</div>
+
+            <label for="date">Select Preferred Date:</label>
+            <input type="date" id="date" required>
+            <label for="slot">Choose Time Slot:</label>
+            <select id="slot" required>
+               <option value="">-- Select a Slot --</option>
+               <option>8:00 AM - 9:00 AM</option>
+               <option>9:00 AM - 10:00 AM</option>
+               <option>10:00 AM - 11:00 AM</option>
+               <option>2:00 PM - 3:00 PM</option>
+               <option>3:00 PM - 4:00 PM</option>
+               <option>5:00 PM - 6:00 PM</option>
+            </select>
+            <label>Upload Clothing Images (Max 3):</label>
+           <input type="file" id="clothesImages" name="images" accept="image/*" multiple>
+            <div class="image-preview" id="imagePreview"></div>
+            <button type="submit">Confirm Booking</button>
+         </form>
+         <div class="confirmation" id="confirmationMsg"></div>
+      </div>
+      <script>
+         const imageInput = document.getElementById('clothesImages');
+         const previewContainer = document.getElementById('imagePreview');
+         
+         imageInput.addEventListener('change', () => {
+           previewContainer.innerHTML = '';
+           const files = Array.from(imageInput.files).slice(0, 3);
+           if (files.length > 3) alert("You can upload a maximum of 3 images.");
+           files.forEach(file => {
+             const reader = new FileReader();
+             reader.onload = (e) => {
+               const img = document.createElement('img');
+               img.src = e.target.result;
+               previewContainer.appendChild(img);
+             };
+             reader.readAsDataURL(file);
+           });
+         });
+         
+         const form = document.getElementById('bookingForm');
+         const confirmation = document.getElementById('confirmationMsg');
+         const priceDisplay = document.getElementById('priceDisplay');
+         
+         // Update price when clothing types change
+         function updatePrice() {
+           const selectedClothes = Array.from(document.querySelectorAll('input[type="checkbox"]:checked'));
+           const itemCount = selectedClothes.length;
+           if (itemCount === 0) {
+             priceDisplay.textContent = 'Estimated Cost: ₹299';
+             return;
+           }
+           const basePrice = 299;
+           const totalPrice = itemCount >= 5 ? basePrice * itemCount * 0.9 : basePrice * itemCount;
+           priceDisplay.textContent = `Estimated Cost: ₹${Math.round(totalPrice)}`;
+         }
+         
+         document.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
+           checkbox.addEventListener('change', updatePrice);
+         });
+         
+         form.addEventListener('submit', async (e) => {
+           e.preventDefault();
+         
+           const name = document.getElementById('name').value;
+           const phone = document.getElementById('phone').value;
+           const selectedClothes = Array.from(document.querySelectorAll('input[type="checkbox"]:checked'))
+             .map(c => c.value).join(', ');
+           const date = document.getElementById('date').value;
+           const slot = document.getElementById('slot').value;
+           const files = imageInput.files;
+         
+           if (!selectedClothes) {
+             alert("Please select at least one clothing type!");
+             return;
+           }
+         
+           const formData = new FormData();
+           formData.append("name", name);
+           formData.append("phone", phone);
+           formData.append("clothesTypes", selectedClothes);
+           formData.append("preferredDate", date);
+           formData.append("timeSlot", slot);
+         
+           for (let i = 0; i < Math.min(files.length, 3); i++) {
+             formData.append("images", files[i]);
+           }
+         
+           try {
+             const response = await fetch("http://localhost:5000/api/book-drycleaning", {
+               method: "POST",
+               body: formData
+             });
+         
+             const data = await response.json();
+         
+             if (response.ok) {
+               // Calculate price based on number of items
+               const itemCount = selectedClothes.split(',').length;
+               const basePrice = 299;
+               const totalPrice = itemCount >= 5 ? basePrice * itemCount * 0.9 : basePrice * itemCount; // 10% discount for 5+ items
+               
+               // Redirect to payment page with booking details
+               const paymentParams = new URLSearchParams({
+                 amount: Math.round(totalPrice),
+                 service: `Dry Cleaning - ${selectedClothes}`,
+                 serviceType: 'dry_cleaning',
+                 name: encodeURIComponent(name),
+                 phone: encodeURIComponent(phone),
+                 date: encodeURIComponent(date),
+                 timeSlot: encodeURIComponent(slot),
+                 clothesTypes: encodeURIComponent(selectedClothes),
+                 bookingId: data.bookingId || Date.now().toString()
+               });
+               
+               window.location.href = `payment.html?${paymentParams.toString()}`;
+             } else {
+               alert(data.error || "Something went wrong!");
+             }
+           } catch (err) {
+             alert("Error connecting to server. Please try again.");
+             console.error(err);
+           }
+         });
+      </script>
+   </body>
+</html>

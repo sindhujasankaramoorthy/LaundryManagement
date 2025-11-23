@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+   <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>Job Application Form</title>
+      <style>
+         body {
+         margin: 0;
+         font-family: Arial, sans-serif;
+         background: #c7e7e8;
+         }
+         .overlay {
+         background: rgba(255, 255, 255, 0.8);
+         padding: 30px;
+         border-radius: 10px;
+         max-width: 800px;
+         margin: 100px auto;
+         box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+         }
+         h2 {
+         text-align: center;
+         font-size: 24px;
+         }
+         p {
+         text-align: center;
+         margin-bottom: 20px;
+         }
+         form {
+         display: grid;
+         grid-template-columns: 1fr 1fr;
+         gap: 15px;
+         }
+         form input, form select, form textarea {
+         width: 100%;
+         padding: 10px;
+         border: 1px solid #ccc;
+         border-radius: 6px;
+         }
+         textarea {
+         grid-column: span 2;
+         resize: none;
+         height: 80px;
+         }
+         .full {
+         grid-column: span 2;
+         }
+         .submit-btn {
+         grid-column: span 2;
+         text-align: center;
+         }
+         .submit-btn button {
+         background: #6ab04c;
+         color: #fff;
+         padding: 12px 30px;
+         border: none;
+         border-radius: 6px;
+         cursor: pointer;
+         font-size: 16px;
+         }
+         .submit-btn button:hover {
+         background: #60a040;
+         }
+         /* Navbar */
+         .nav-links li a {
+         text-decoration: none;
+         }
+         .nav-links li a:hover {
+         text-decoration: none; 
+         color: #005f66;       
+         }
+         .navbar {
+         display: flex;
+         justify-content: space-between;
+         align-items: center;
+         padding: 15px 50px;
+         background: white;
+         }
+         .logo {
+         font-weight: bold;
+         font-size: 20px;
+         color: #007c89;
+         }
+         .nav-links {
+         display: flex;
+         gap: 25px;
+         list-style: none;
+         }
+         .nav-links li {
+         cursor: pointer;
+         font-weight: 500;
+         }
+         .phone-btn {
+         background: #607d8b;
+         color: white;
+         padding: 8px 15px;
+         border-radius: 6px;
+         text-decoration: none;
+         }
+      </style>
+   </head>
+   <body>
+      <!-- Navbar -->
+      <div class="navbar">
+         <div class="logo">Easydry</div>
+         <ul class="nav-links">
+            <li><a href="lau.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="service.html">Service</a></li>
+            <li>Career</a></li>
+            <!-- Redirect to Google Maps when clicked -->
+            <li><a href="https://maps.app.goo.gl/ZdpLF5Y7UoDjq53m9" target="_blank">Find Location</a></li>
+            <li><a href="profile.html">My Account</a></li>
+         </ul>
+         <a href="rev.html" class="phone-btn">Review Us</a>
+      </div>
+      <div class="overlay">
+         <h2>LOOKING FOR NEW PROFESSIONAL OPPORTUNITIES?</h2>
+         <p>Become a Part Of Our Service.</p>
+         <form>
+            <input type="text" placeholder="First Name *" required>
+            <input type="text" placeholder="Last Name *" required>
+            <input type="email" placeholder="Email *" required>
+            <input type="tel" placeholder="Phone Number *" required>
+            <select required>
+               <option value="">Level of Experience *</option>
+               <option>Fresher</option>
+               <option>1-2 Years</option>
+               <option>3-5 Years</option>
+               <option>5+ Years</option>
+            </select>
+            <input type="url" placeholder="Address">
+            <input type="file" class="full" accept="application/pdf">
+            <input type="file" class="full" accept="application/pdf">
+            <textarea placeholder="Cover Letter"></textarea>
+            <label class="full"><input type="checkbox" required> I agree to the Privacy Policy</label>
+            <div class="submit-btn">
+               <button type="submit">SEND</button>
+            </div>
+         </form>
+      </div>
+   </body>
+</html>

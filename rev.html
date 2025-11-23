@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Review Form</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #fff;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      padding: 40px;
+    }
+
+    h1 {
+      text-align: center;
+      color: #005f73;
+      font-size: 22px;
+      margin-bottom: 30px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    form {
+      width: 600px;
+      max-width: 90%;
+      background: #f8fcfd;
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: bold;
+      font-size: 12px;
+      color: #005f73;
+      text-transform: uppercase;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 20px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.3s;
+    }
+
+    input:focus, textarea:focus {
+      border-color: #00aaff;
+    }
+
+    textarea {
+      resize: none;
+      height: 120px;
+    }
+
+    /* ⭐ Star rating styling */
+    .rating {
+      display: flex;
+      justify-content: center;
+      margin: 15px 0 25px;
+    }
+
+    .star {
+      font-size: 35px;
+      color: #ccc;
+      cursor: pointer;
+      transition: color 0.25s, transform 0.2s;
+    }
+
+    .star:hover,
+    .star.hovered,
+    .star.active {
+      color: gold;
+      transform: scale(1.2);
+    }
+
+    button {
+      background: linear-gradient(135deg, #00aaff, #008ecc);
+      color: white;
+      border: none;
+      padding: 14px;
+      width: 100%;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+      text-transform: uppercase;
+      transition: background 0.3s, transform 0.2s;
+    }
+
+    button:hover {
+      background: linear-gradient(135deg, #008ecc, #0077b6);
+      transform: scale(1.03);
+    }
+  </style>
+</head>
+<body>
+  <h1>Share Your Review <hr></h1>
+
+  <form id="contactForm">
+    <label for="name">Name</label>
+    <input type="text" id="name" name="name" placeholder="Rita" required>
+
+    <label for="email">Email Address</label>
+    <input type="email" id="email" name="email" placeholder="rita@gmail.com" required>
+
+    <label for="phone">Phone Number</label>
+    <input type="tel" id="phone" name="phone" placeholder="+91 8220454776">
+
+    <label for="subject">Subject</label>
+    <input type="text" id="subject" name="subject" placeholder="Laundry service feedback" required>
+
+    <label>Rating</label>
+    <div class="rating" id="ratingStars">
+      <span class="star" data-value="1">★</span>
+      <span class="star" data-value="2">★</span>
+      <span class="star" data-value="3">★</span>
+      <span class="star" data-value="4">★</span>
+      <span class="star" data-value="5">★</span>
+    </div>
+    <input type="hidden" id="rating" name="rating" value="5" />
+
+    <label for="message">Message</label>
+    <textarea id="message" name="message" placeholder="Type your message here..." required></textarea>
+
+    <button type="submit">Submit Review</button>
+  </form>
+
+  <script>
+    const form = document.getElementById("contactForm");
+    const stars = document.querySelectorAll(".star");
+    const ratingInput = document.getElementById("rating");
+
+    // Interactive star rating behavior
+    stars.forEach(star => {
+      star.addEventListener("mouseover", () => {
+        stars.forEach(s => s.classList.remove("hovered"));
+        star.classList.add("hovered");
+        let val = star.dataset.value;
+        stars.forEach(s => {
+          if (s.dataset.value <= val) s.classList.add("hovered");
+        });
+      });
+
+      star.addEventListener("mouseout", () => {
+        stars.forEach(s => s.classList.remove("hovered"));
+      });
+
+      star.addEventListener("click", () => {
+        const val = star.dataset.value;
+        ratingInput.value = val;
+        stars.forEach(s => s.classList.remove("active"));
+        stars.forEach(s => {
+          if (s.dataset.value <= val) s.classList.add("active");
+        });
+      });
+    });
+
+    // Form submission
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const data = {
+        name: form.name.value,
+        email: form.email.value,
+        phone: form.phone.value,
+        subject: form.subject.value,
+        rating: form.rating.value,
+        message: form.message.value
+      };
+
+      const res = await fetch("http://localhost:5000/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data)
+      });
+
+      const result = await res.json();
+      alert(result.message);
+      form.reset();
+      stars.forEach(s => s.classList.remove("active"));
+    });
+  </script>
+</body>
+</html>

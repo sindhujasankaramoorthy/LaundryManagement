@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Reviews - Easydry</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #c7e7e8;
+    }
+
+    /* Navbar */
+    .nav-links li a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    nav {
+      background: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 40px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    nav .logo {
+      font-size: 20px;
+      font-weight: bold;
+      color: teal;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+      margin: 0;
+      padding: 0;
+    }
+    nav ul li a {
+      text-decoration: none;
+      color: #333;
+      font-weight: 500;
+    }
+    nav ul li a:hover {
+      color: #ff6600;
+    }
+    nav .btn {
+      background: #557a95;
+      color: white;
+      padding: 8px 16px;
+      border-radius: 5px;
+      text-decoration: none;
+      font-size: 14px;
+    }
+    nav .btn:hover {
+      background: #3d5a73;
+    }
+
+    /* Reviews Section */
+    .container {
+      max-width: 1200px;
+      margin: 40px auto;
+      padding: 20px;
+    }
+    .review-card {
+      background: #fff;
+      border-radius: 8px;
+      padding: 25px;
+      margin-bottom: 25px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+    }
+    .review-card img {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+    .review-content {
+      flex: 1;
+    }
+    .review-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .review-name {
+      font-size: 20px;
+      font-weight: bold;
+      color: teal;
+    }
+    .review-meta {
+      font-size: 14px;
+      color: #666;
+      margin: 5px 0 12px;
+    }
+    .stars {
+      color: #ffcc00;
+      font-size: 18px;
+      margin-bottom: 12px;
+    }
+    .review-text {
+      font-size: 16px;
+      color: #444;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav>
+    <div class="logo">Loomiere</div>
+    <ul>
+      <li><a href="lau.html">Home</a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="service.html">Service</a></li>
+      <li><a href="career.html">Career</a></li>
+      <li><a href="https://maps.app.goo.gl/ZdpLF5Y7UoDjq53m9" target="_blank">Find Location</a></li>
+      <li><a href="profile.html">My Account</a></li>
+    </ul>
+    <a href="rev.html" class="btn">Review Us</a>
+  </nav>
+
+  <!-- Reviews Section -->
+  <div class="container" id="reviews-container">
+    <p>Loading reviews...</p>
+  </div>
+
+  <script>
+    // Fetch and display reviews dynamically
+    fetch("http://localhost:5000/api/reviews")
+      .then(res => res.json())
+      .then(reviews => {
+        const container = document.getElementById("reviews-container");
+        container.innerHTML = "";
+
+        if (!reviews || reviews.length === 0) {
+          container.innerHTML = "<p>No reviews yet. Be the first to add one!</p>";
+          return;
+        }
+
+        reviews.forEach(r => {
+          const stars = "★".repeat(r.rating || 5);
+          const date = r.created_at
+            ? new Date(r.created_at).toLocaleDateString()
+            : new Date().toLocaleDateString();
+
+          const card = `
+            <div class="review-card">
+              <img src="https://randomuser.me/api/portraits/lego/${Math.floor(Math.random() * 10)}.jpg" alt="${r.name}">
+              <div class="review-content">
+                <div class="review-header">
+                  <div class="review-name">${r.name}</div>
+                </div>
+                <div class="review-meta">📍 ${r.subject || "Easydry"} | ${date}</div>
+                <div class="stars">${stars}</div>
+                <div class="review-text">${r.message}</div>
+              </div>
+            </div>
+          `;
+          container.insertAdjacentHTML("beforeend", card);
+        });
+      })
+      .catch(err => {
+        console.error("Error fetching reviews:", err);
+        document.getElementById("reviews-container").innerHTML =
+          "<p>⚠️ Unable to load reviews right now. Please try again later.</p>";
+      });
+  </script>
+</body>
+</html>

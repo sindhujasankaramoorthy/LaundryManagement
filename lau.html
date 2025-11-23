@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laundry Service</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Arial', sans-serif;
+            background:#c7e7e8;
+            color: #333;
+        }
+        /* Navbar */
+        .nav-links li a {
+            text-decoration: none; /* removes underline */
+            color: inherit;
+        }
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 50px;
+            background: white;
+        }
+        .logo {
+            font-weight: bold;
+            font-size: 20px;
+            color: #007c89;
+        }
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            list-style: none;
+        }
+        .nav-links li {
+            cursor: pointer;
+            font-weight: 500;
+        }
+        .phone-btn {
+            background: #607d8b;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        /* Hero Section */
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 50px;
+        }
+        .hero-text {
+            max-width: 50%;
+        }
+        .hero-text h1 {
+            font-size: 40px;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+        .hero-text p {
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            color: #555;
+        }
+        .hero-text .btn {
+            background: #f86e1d;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .hero-img {
+            background: #c7e7e8;
+            padding: 20px;
+            border-radius: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .hero-img img {
+            width: 800px;
+            height: 500px;
+            border-radius: 10px;
+        }
+        footer {
+            background-color: white;
+            padding: 40px 20px;
+            color: #333;
+        }
+        .footer-container {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .footer-section {
+            flex: 1;
+            margin: 15px;
+            min-width: 250px;
+        }
+        .footer-section h4 {
+            font-size: 1.2em;
+            margin-bottom: 15px;
+            color: #333;
+            border-bottom: 2px solid #5ab9e0;
+            padding-bottom: 5px;
+        }
+        .footer-section p, .footer-section ul {
+            font-size: 0.9em;
+            line-height: 1.6;
+        }
+        .footer-section ul {
+            list-style: none;
+            padding: 0;
+        }
+        .footer-section ul li a {
+            color: #333;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        .footer-section ul li a:hover {
+            color: #5ab9e0;
+        }
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #cce0e6;
+            margin-top: 20px;
+            font-size: 0.8em;
+            color: #666;
+        }
+        /* Services Section */
+        .services {
+            background: white;
+            margin: 40px auto;
+            padding: 30px 50px;
+            border-radius: 15px;
+            display: flex;
+            justify-content: space-around;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            max-width: 900px;
+        }
+        .service {
+            text-align: center;
+            text-decoration: none;
+            color: inherit;
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 15px;
+            border-radius: 10px;
+        }
+        .service:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+        }
+        .service-icon {
+            font-size: 35px;
+            color: #00a8a8;
+            margin-bottom: 10px;
+        }
+        .service p {
+            font-weight: bold;
+        }
+        .book-btn {
+            margin-top: 10px;
+            padding: 6px 12px;
+            background: #f86e1d;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background 0.3s ease;
+        }
+        .book-btn:hover {
+            background: #e05a00;
+        }
+        /* Jumbotron */
+        .jumbotron {
+            background: url("https://www.shutterstock.com/image-photo/light-blue-background-air-bubbles-600nw-2465756033.jpg") no-repeat center center/cover;
+            color: white;
+            text-align: center;
+            padding: 60px 20px;
+            margin: 40px auto;
+            border-radius: 15px;
+            max-width: 1000px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        .jumbotron::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 124, 137, 0.6);
+            border-radius: 15px;
+        }
+        .jumbotron h1,
+        .jumbotron p,
+        .jumbotron .offer-btn {
+            position: relative;
+            z-index: 1;
+        }
+        .jumbotron h1 {
+            font-size: 36px;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+        .jumbotron p {
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+        .offer-btn {
+            background: white;
+            color: #007c89;
+            padding: 12px 25px;
+            border-radius: 8px;
+            border: none;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+        .offer-btn:hover {
+            background: #e0f7fa;
+            color: #005f66;
+        }
+
+        
+
+
+       .carousel-container {
+    overflow: hidden;
+    margin-top: 20px;
+}
+.carousel-track {
+    display: flex;
+    gap: 20px;
+    animation: slide 24s linear infinite;
+}
+.customer-box {
+    min-width: 250px;
+    flex-shrink: 0;
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+.customer-box img {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 10px;
+}
+.customer-box h4 {
+    margin: 5px 0;
+    color: #007c89;
+}
+.customer-box p {
+    font-size: 0.85em;
+    color: #333;
+}
+
+
+/**/
+.manage-section {
+    background: #f9fbff;
+    padding: 60px 40px;
+    text-align: center;
+    border-radius: 15px;
+    max-width: 1200px;
+    margin: 60px auto;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.manage-section h1 {
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 40px;
+    color: #222;
+}
+
+.manage-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 25px;
+}
+
+.manage-card {
+    background: #eaf6ff;
+    border-radius: 12px;
+    padding: 25px;
+    text-align: left;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.manage-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+}
+
+.manage-card h2 {
+    color: #111;
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.manage-card p {
+    color: #444;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+
+
+/* Carousel animation */
+@keyframes slide {
+    0% { transform: translateX(0); }
+    20% { transform: translateX(-250px); }
+    40% { transform: translateX(-500px); }
+    60% { transform: translateX(-750px); }
+    80% { transform: translateX(-1000px); }
+    100% { transform: translateX(0); }
+}
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <div class="navbar">
+        <div class="brand">
+            <div class="logo">Loomiere</div>
+        </div>
+        <ul class="nav-links">
+            <li><a href="lau.html">Home</a></li>
+            <li><a href="service.html">Service</a></li>
+            <li><a href="career.html">Career</a></li>
+            <li><a href="https://maps.app.goo.gl/ZdpLF5Y7UoDjq53m9" target="_blank">Find Location</a></li>
+            <li><a href="profile.html">My Account</a></li>
+        </ul>
+        <a href="rev.html" class="phone-btn">Review Us</a>
+    </div>
+
+    <!-- Hero Section -->
+    <div class="hero">
+        <div class="hero-text">
+            <h1>Coimbatore’s First Choice in Dry Cleaning</h1>
+            <p>A tradition of unsurpassed customer service and unwavering commitment 
+               to high quality dry cleaning and laundry services for over 20 years.
+            </p>
+            <button class="btn" onclick="window.location.href='login.html'">CREATE ACCOUNT</button>
+        </div>
+        <div class="hero-img">
+            <img src="C:\Users\DELL\Downloads\Common-Washing-Machine-Noises-1116x628.jpg.webp" alt="Laundry Guy">
+        </div>
+    </div>
+
+    <!-- Services -->
+    <div class="services">
+        <a href="dry_cleaning.html" class="service">
+            <div class="service-icon">🧥</div>
+            <p>Dry Cleaning</p>
+            <button class="book-btn">Book Now</button>
+        </a>
+        <a href="wet_cleaning.html" class="service">
+            <div class="service-icon">💧</div>
+            <p>Wet Cleaning</p>
+            <button class="book-btn">Book Now</button>
+        </a>
+        <a href="laundry.html" class="service">
+            <div class="service-icon">🧺</div>
+            <p>Laundry</p>
+            <button class="book-btn">Book Now</button>
+        </a>
+        <a href="ironing.html" class="service">
+            <div class="service-icon">👔</div>
+            <p>Iron Clothes</p>
+            <button class="book-btn">Book Now</button>
+        </a>
+    </div>
+
+    <!-- Video Section -->
+    <br>
+    <div class="video-section" style="text-align:center; margin: 50px 0;">
+        <h2 style="margin-bottom: 20px; font-style:bold; font-size: 40px;">Watch How We Work</h2>
+        <video width="1000" controls autoplay muted loop style="border-radius: 15px; box-shadow: 0 4px 8px rgba(0,0,0,0.2);">
+            <source src="C:\Users\DELL\Downloads\VN20250917_204826 (1).mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+    </div>
+
+    <!-- Manage Laundry Services Section -->
+<section class="manage-section">
+    <h1>Manage your laundry services, one load at a time</h1>
+    <div class="manage-grid">
+        <div class="manage-card">
+            <h2>Place orders, schedule pickups and drop-offs</h2>
+            <p>Enable your customers to place their laundry orders on the go. They can add their addresses and select their preferred pickup and drop-off times. Customers can choose their type of laundry service and add the number of clothes, along with special instructions like detergent and wash preferences.</p>
+        </div>
+
+        <div class="manage-card">
+            <h2>Track orders and get notified of updates</h2>
+            <p>Manage order processing so you can present customers with a clear picture of their order status. Set automatic notifications for both customers and pickup companies, helping them make arrangements in case of sudden emergencies.</p>
+        </div>
+
+        <div class="manage-card">
+            <h2>Calculate the cost of services and payments online</h2>
+            <p>Manage and record all customer payments made by card or cash. The customer can select their laundry preferences, and an invoice can be generated for all services rendered.</p>
+        </div>
+
+        <div class="manage-card">
+            <h2>Staff and customer profiles</h2>
+            <p>On-demand laundry service requires an administrative application that combines customer, delivery, and laundry management for a smooth workflow.</p>
+        </div>
+
+        <div class="manage-card">
+            <h2>Service packages and subscriptions</h2>
+            <p>Let your customers subscribe to laundry services and save on expenses. Create coupons and discount campaigns for regular customers.</p>
+        </div>
+
+        <div class="manage-card">
+            <h2>Customizable dashboard and calendar view</h2>
+            <p>Manage incoming orders and deliveries easily on a customizable dashboard with an integrated calendar view.</p>
+        </div>
+    </div>
+</section>
+
+
+   <!-- Happy Customers Carousel Section -->
+<div class="happy-customers-section" style="padding: 40px 20px; background: #f7f7f7; border-radius: 15px; max-width: 1000px; margin: 40px auto;">
+    <h1 style="text-align:center; color:#007c89;">😊 Our Happy Customers</h1>
+    <p style="text-align:center; color:#333; font-size: 16px;">We value every customer and take pride in providing the best laundry and dry cleaning services.</p>
+
+    <div class="carousel-container">
+        <div class="carousel-track">
+            <div class="customer-box">
+                <img src="C:\Users\DELL\Downloads\WhatsApp Image 2025-10-24 at 20.31.13.jpeg" >
+                <h4>Vishnu R</h4>
+                <p>"Excellent service! My clothes feel brand new."</p>
+            </div>
+            <div class="customer-box">
+                <img src="C:\Users\DELL\Downloads\WhatsApp Image 2025-10-24 at 20.33.47.jpeg" alt="Customer 2">
+                <h4>Rithanya</h4>
+                <p>"Quick, reliable, and very professional."</p>
+            </div>
+            <div class="customer-box">
+                <img src="C:\Users\DELL\Downloads\WhatsApp Image 2025-10-24 at 20.36.54.jpeg" alt="Customer 3">
+                <h4>Sindhuja Sankaramoorthy</h4>
+                <p>"Highly recommended for laundry and dry cleaning."</p>
+            </div>
+            <div class="customer-box">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSoeo_xnB5LAC_nAUPsH74k8uwODQgd9n59dg&s" alt="Customer 4">
+                <h4>Prathik</h4>
+                <p>"Great pickup and delivery service. Very convenient."</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+    
+    <!-- Jumbotron Section -->
+    <div class="jumbotron">
+        <h1>🎉 Exciting Deals & Offers 🎉</h1>
+        <p>Enjoy up to <b>30% OFF</b> on your first order!<br>Free pickup & delivery available upto 5 Km.</p>
+        <button class="offer-btn">Grab Offer</button>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section about-us">
+                <h4>About Us</h4>
+                <p>Loomiere provides an unsurpassed customer service and unwavering commitment to high quality dry cleaning and laundry services for over 20 years.</p>
+            </div>
+            <div class="footer-section links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="lau.html">Home</a></li>
+                    <li><a href="service.html">Service</a></li>
+                    <li><a href="career.html">Career</a></li>
+                    <li><a href="https://maps.app.goo.gl/ZdpLF5Y7UoDjq53m9" target="_blank">Find Location</a></li>
+                </ul>
+            </div>
+            <div class="footer-section contact">
+                <h4>Contact Us</h4>
+                <p>Sri Shakthi Institute Of Engineering And Technology</p>
+                <p>Email: info@Loomiere.com</p>
+                <p>Phone: +91 8220454776</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Loomiere. All Rights Reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

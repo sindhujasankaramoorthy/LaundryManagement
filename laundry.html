@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+   <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>Wet Cleaning Slot Booking - Loomiere</title>
+      <style>
+         body {
+         margin: 0;
+         font-family: 'Arial', sans-serif;
+         background: #d5eef0;
+         color: #333;
+         }
+         /* Navbar */
+         .navbar {
+         display: flex;
+         justify-content: space-between;
+         align-items: center;
+         padding: 15px 50px;
+         background: white;
+         }
+         .logo {
+         font-weight: bold;
+         font-size: 20px;
+         color: #007c89;
+         }
+         .nav-links {
+         display: flex;
+         gap: 25px;
+         list-style: none;
+         }
+         .nav-links li a {
+         text-decoration: none;
+         color: inherit;
+         font-weight: 500;
+         }
+         .phone-btn {
+         background: #607d8b;
+         color: white;
+         padding: 8px 15px;
+         border-radius: 6px;
+         text-decoration: none;
+         }
+         /* Booking Form */
+         .booking-container {
+         max-width: 750px;
+         background: white;
+         margin: 60px auto;
+         padding: 40px;
+         border-radius: 15px;
+         box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+         }
+         .booking-container h1 {
+         color: #007c89;
+         text-align: center;
+         margin-bottom: 20px;
+         }
+         label {
+         display: block;
+         margin: 15px 0 5px;
+         font-weight: bold;
+         }
+         input, select {
+         width: 100%;
+         padding: 10px;
+         border-radius: 8px;
+         border: 1px solid #ccc;
+         margin-bottom: 20px;
+         font-size: 15px;
+         }
+         .checkbox-group {
+         display: grid;
+         grid-template-columns: repeat(2, 1fr);
+         gap: 8px 20px;
+         margin-bottom: 25px;
+         }
+         .checkbox-group label {
+         font-weight: normal;
+         }
+         button {
+         display: block;
+         width: 100%;
+         background: #2e97a7;
+         color: white;
+         padding: 12px;
+         border: none;
+         border-radius: 8px;
+         font-size: 16px;
+         cursor: pointer;
+         }
+         button:hover {
+         background: #007c89;
+         }
+         .confirmation {
+         display: none;
+         margin-top: 20px;
+         color: #007c89;
+         font-weight: bold;
+         text-align: center;
+         }
+         /* Image preview grid */
+         .image-preview {
+         display: flex;
+         flex-wrap: wrap;
+         gap: 10px;
+         margin-bottom: 20px;
+         }
+         .image-preview img {
+         width: 100px;
+         height: 100px;
+         object-fit: cover;
+         border-radius: 8px;
+         border: 1px solid #ccc;
+         }
+         /* Floating Video */
+         .floating-video {
+         position: fixed;
+         bottom: 20px;
+         right: 20px;
+         width: 300px;
+         background: #fff;
+         border-radius: 10px;
+         overflow: hidden;
+         box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+         z-index: 9999;
+         }
+         .floating-video video {
+         width: 100%;
+         border-radius: 10px;
+         }
+         .close-btn, .expand-btn {
+         background: rgba(0,0,0,0.6);
+         color: white;
+         border: none;
+         border-radius: 50%;
+         width: 25px;
+         height: 25px;
+         cursor: pointer;
+         font-size: 14px;
+         line-height: 25px;
+         margin-right: 5px;
+         }
+         .close-btn:hover {
+         background: red;
+         }
+         .expand-btn:hover {
+         background: #007c89;
+         }
+         .floating-video.expanded {
+         width: 80% !important;
+         height: auto;
+         bottom: 10px;
+         right: 10px;
+         max-width: 1200px;
+         z-index: 99999;
+         }
+         .floating-video.expanded video {
+         width: 100%;
+         height: auto;
+         }
+         footer {
+         background-color: white;
+         padding: 40px 20px;
+         color: #333;
+         margin-top: 60px;
+         }
+         .footer-bottom {
+         text-align: center;
+         padding-top: 20px;
+         border-top: 1px solid #cce0e6;
+         margin-top: 20px;
+         font-size: 0.8em;
+         color: #666;
+         }
+         
+         .caution-box {
+   background: #fff4e5;
+   border-left: 5px solid #ff9800;
+   padding: 15px;
+   border-radius: 8px;
+   margin-bottom: 20px;
+   font-size: 14px;
+   color: #444;
+}
+
+.caution-box h3 {
+   margin-top: 0;
+   font-size: 16px;
+   color: #d35400;
+}
+
+         .pricing-info {
+         background: #e8f5e9;
+         border-left: 5px solid #4caf50;
+         padding: 15px;
+         border-radius: 8px;
+         margin-bottom: 20px;
+         font-size: 14px;
+         color: #2e7d32;
+         }
+         .pricing-info h3 {
+         margin-top: 0;
+         font-size: 16px;
+         color: #1b5e20;
+         }
+         .price-display {
+         font-size: 24px;
+         font-weight: bold;
+         color: #007c89;
+         text-align: center;
+         margin: 15px 0;
+         }
+
+      </style>
+   </head>
+   <body>
+      <!-- Navbar -->
+      <div class="navbar">
+         <div class="logo">Loomiere</div>
+         <ul class="nav-links">
+            <li><a href="lau.html">Home</a></li>
+            <li><a href="service.html">Service</a></li>
+            <li><a href="career.html">Career</a></li>
+            <li><a href="https://maps.app.goo.gl/ZdpLF5Y7UoDjq53m9" target="_blank">Find Location</a></li>
+            <li><a href="profile.html">My Account</a></li>
+         </ul>
+         <a href="rev.html" class="phone-btn">Review Us</a>
+      </div>
+      <!-- Booking Form -->
+      <div class="booking-container">
+         <h1>Laundry Slot Booking</h1>
+         <div class="pricing-info">
+            <h3>💰 Pricing Information</h3>
+            <p>Starting from ₹349 per item</p>
+            <p>Bulk discounts available for 5+ items</p>
+         </div>
+         <div class="price-display" id="priceDisplay">Estimated Cost: ₹349</div>
+         <form id="bookingForm">
+            <label for="name">Full Name:</label>
+            <input type="text" id="name" placeholder="Enter your name" required>
+            <label for="phone">Phone Number:</label>
+            <input type="tel" id="phone" placeholder="Enter your phone number" required>
+            <label>Choose Clothing Type:</label>
+            <div class="checkbox-group">
+               <label><input type="checkbox" value="Delicate Fabrics"> Delicate Fabrics</label>
+               <label><input type="checkbox" value="Baby Clothes"> Baby Clothes</label>
+               <label><input type="checkbox" value="Curtains"> Curtains</label>
+               <label><input type="checkbox" value="Blankets"> Blankets</label>
+               <label><input type="checkbox" value="Towels"> Towels</label>
+               <label><input type="checkbox" value="Others"> Others</label>
+            </div>
+            <div class="caution-box">
+   <h3>Important Fabric Care Guidelines:</h3>
+   <ul>
+      <li>Delicate fabrics like silk, chiffon, wool, and hand-embroidered items are recommended for **dry cleaning only**.</li>
+      <li>Heavily embellished garments may require **special care** and may not be machine-washable.</li>
+      <li>Please ensure to **separate white and colored clothes** to avoid color transfer.</li>
+      <li>We do **not take responsibility for pre-existing damage**, discoloration, or loose embroidery.</li>
+      <li>If unsure about a fabric type, upload a clear image or mention in notes.</li>
+   </ul>
+</div>
+
+            <label for="date">Select Preferred Date:</label>
+            <input type="date" id="date" required>
+            <label for="slot">Choose Time Slot:</label>
+            <select id="slot" required>
+               <option value="">-- Select a Slot --</option>
+               <option>9:00 AM - 10:00 AM</option>
+               <option>10:00 AM - 11:00 AM</option>
+               <option>11:00 AM - 12:00 PM</option>
+               <option>2:00 PM - 3:00 PM</option>
+               <option>3:00 PM - 4:00 PM</option>
+               <option>4:00 PM - 5:00 PM</option>
+            </select>
+            <label>Upload or Capture Clothing Images (Max 3):</label>
+            <input type="file" id="clothesImages" accept="image/*" capture="environment" multiple>
+            <div class="image-preview" id="imagePreview"></div>
+            <button type="submit">Confirm Booking</button>
+         </form>
+         <div class="confirmation" id="confirmationMsg"></div>
+      </div>
+      <!-- Floating Video -->
+      <div class="floating-video" id="floatingVideo">
+         <video id="workVideo" controls autoplay muted loop>
+            <source src="C:\Users\DELL\Downloads\wetcleaning-demo.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+         </video>
+         <div style="position:absolute; top:5px; right:35px;">
+            <button class="expand-btn" onclick="toggleVideoSize()">⛶</button>
+         </div>
+         <button class="close-btn" onclick="closeVideo()">✖</button>
+      </div>
+      <footer>
+         <div class="footer-bottom">
+            <p>&copy; 2025 Loomiere. All Rights Reserved.</p>
+         </div>
+      </footer>
+      <script>
+         const imageInput = document.getElementById('clothesImages');
+         const previewContainer = document.getElementById('imagePreview');
+         
+         imageInput.addEventListener('change', () => {
+           previewContainer.innerHTML = '';
+           const files = Array.from(imageInput.files).slice(0, 3);
+           if (files.length > 3) alert("You can upload a maximum of 3 images.");
+           files.forEach(file => {
+             const reader = new FileReader();
+             reader.onload = (e) => {
+               const img = document.createElement('img');
+               img.src = e.target.result;
+               previewContainer.appendChild(img);
+             };
+             reader.readAsDataURL(file);
+           });
+         });
+         
+         const form = document.getElementById('bookingForm');
+         const confirmation = document.getElementById('confirmationMsg');
+         const priceDisplay = document.getElementById('priceDisplay');
+         
+         // Update price when clothing types change
+         function updatePrice() {
+           const selectedClothes = Array.from(document.querySelectorAll('input[type="checkbox"]:checked'));
+           const itemCount = selectedClothes.length;
+           if (itemCount === 0) {
+             priceDisplay.textContent = 'Estimated Cost: ₹349';
+             return;
+           }
+           const basePrice = 349;
+           const totalPrice = itemCount >= 5 ? basePrice * itemCount * 0.9 : basePrice * itemCount; // 10% discount for 5+ items
+           priceDisplay.textContent = `Estimated Cost: ₹${Math.round(totalPrice)}`;
+         }
+         
+         document.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
+           checkbox.addEventListener('change', updatePrice);
+         });
+         
+         form.addEventListener('submit', async (e) => {
+           e.preventDefault();
+         
+           const name = document.getElementById('name').value;
+           const phone = document.getElementById('phone').value;
+           const selectedClothes = Array.from(document.querySelectorAll('input[type="checkbox"]:checked'))
+             .map(c => c.value).join(', ');
+           const date = document.getElementById('date').value;
+           const slot = document.getElementById('slot').value;
+           const files = imageInput.files;
+         
+           if (!selectedClothes) {
+             alert("Please select at least one clothing type!");
+             return;
+           }
+         
+           // Create FormData to send text + images
+           const formData = new FormData();
+           formData.append("name", name);
+           formData.append("phone", phone);
+           formData.append("clothesTypes", selectedClothes);
+           formData.append("preferredDate", date);
+           formData.append("timeSlot", slot);
+         
+           for (let i = 0; i < Math.min(files.length, 3); i++) {
+             formData.append("images", files[i]);
+           }
+         
+           try {
+             const response = await fetch("http://localhost:5000/api/book-wetcleaning", {
+               method: "POST",
+               body: formData
+             });
+         
+             const data = await response.json();
+         
+             if (response.ok) {
+               // Calculate price based on number of items
+               const itemCount = selectedClothes.split(',').length;
+               const basePrice = 349;
+               const totalPrice = itemCount >= 5 ? basePrice * itemCount * 0.9 : basePrice * itemCount;
+               
+               // Redirect to payment page with booking details
+               const paymentParams = new URLSearchParams({
+                 amount: Math.round(totalPrice),
+                 service: `Wet Cleaning - ${selectedClothes}`,
+                 serviceType: 'wet_cleaning',
+                 name: encodeURIComponent(name),
+                 phone: encodeURIComponent(phone),
+                 date: encodeURIComponent(date),
+                 timeSlot: encodeURIComponent(slot),
+                 clothesTypes: encodeURIComponent(selectedClothes),
+                 bookingId: data.bookingId || Date.now().toString()
+               });
+               
+               window.location.href = `payment.html?${paymentParams.toString()}`;
+             } else {
+               alert(data.error || "Something went wrong!");
+             }
+           } catch (err) {
+             alert("Error connecting to server. Please try again.");
+             console.error(err);
+           }
+         });
+         
+         function closeVideo() {
+           document.getElementById('floatingVideo').style.display = 'none';
+         }
+         
+         function toggleVideoSize() {
+           const floatingVideo = document.getElementById('floatingVideo');
+           floatingVideo.classList.toggle('expanded');
+         }
+      </script>
+   </body>
+</html>
